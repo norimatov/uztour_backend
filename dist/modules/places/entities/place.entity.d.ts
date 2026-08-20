@@ -1,0 +1,53 @@
+import { BaseEntity, TranslatedText } from '@app/common/entities/base.entity';
+import { PlaceStatus, PriceLevel } from '@app/common/enums';
+import { Category } from '@app/modules/categories/entities/category.entity';
+import { RegionEntity } from '@app/modules/regions/entities/region.entity';
+import { User } from '@app/modules/users/entities/user.entity';
+import { Review } from '@app/modules/reviews/entities/review.entity';
+import { QrCode } from '@app/modules/qrcodes/entities/qrcode.entity';
+import { Model3D } from '@app/modules/models3d/entities/model3d.entity';
+import { Booking } from '@app/modules/bookings/entities/booking.entity';
+export declare class Place extends BaseEntity {
+    name: TranslatedText;
+    shortDescription: TranslatedText;
+    fullDescription: TranslatedText;
+    history: TranslatedText;
+    category: Category;
+    categoryId: string;
+    region: RegionEntity;
+    regionId: string;
+    address: string;
+    latitude: number;
+    longitude: number;
+    status: PlaceStatus;
+    priceLevel: PriceLevel;
+    ticketPriceInfo: TranslatedText;
+    images: string[];
+    coverImageUrl: string;
+    openingHours: Record<string, {
+        open: string;
+        close: string;
+        closed?: boolean;
+    }>;
+    phoneNumber: string;
+    website: string;
+    socialLinks: {
+        instagram?: string;
+        telegram?: string;
+        facebook?: string;
+    };
+    hasBooking: boolean;
+    has3DModel: boolean;
+    capacity: number;
+    averageRating: number;
+    reviewsCount: number;
+    viewsCount: number;
+    isFeatured: boolean;
+    owner: User;
+    ownerId: string;
+    qrCode: QrCode;
+    models3d: Model3D[];
+    reviews: Review[];
+    bookings: Booking[];
+    nearbyPlaces: Place[];
+}
